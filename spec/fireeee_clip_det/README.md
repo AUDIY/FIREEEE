@@ -19,6 +19,7 @@ Output data clip detection
 |Port|Description|
 |:-|:-|
 |clk_i|Clock signal|
+|data_valid_i|Data input valid signal|
 |accum_i [IN_DATA_WIDTH+COEF_WIDTH+$clog2(COEF_DEPTH)-1:0]|Data input signal|
 |nreset_i|Synchronous reset signal (Active LOW)|
 
@@ -26,14 +27,14 @@ Output data clip detection
 |Port|Description|
 |:-|:-|
 |data_valid_o|Data output valid signal|
-|data_o|Output data|
+|data_o [IN_DATA_WIDTH+COEF_WIDTH-1:0]|Output data|
 |clip_det_o|Clip detection|
 
 ## Block diagram
-TBD
+![fireeee_clip_det_summary](./fig/fireeee_clip_det_summary.png)
 
 ## Timing chart
-TBD
+![fireeee_clip_det_timing](./fig/fireeee_clip_det_timing.png)
 
 ## Module description
 TBD
