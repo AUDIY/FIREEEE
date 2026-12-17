@@ -36,7 +36,7 @@ Accumulator
 ![fireeee_accum_summary](./fig/fireeee_accum_summary.png)
 
 ### Detail
-TBD
+![fireeee_accum_detail](./fig/fireeee_accum_detail.png)
 
 ## Timing chart
 ![fireeee_accum_timing](./fig/fireeee_accum_timing.png)
