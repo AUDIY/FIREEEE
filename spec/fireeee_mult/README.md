@@ -36,7 +36,7 @@ Multiplier
 ![fireeee_mult_summary](./fig/fireeee_mult_summary.png)
 
 ### Detailed
-TBD
+![fireeee_mult_detail](./fig/fireeee_mult_detail.png)
 
 ## Timing chart
 ![fireeee_mult_timing](./fig/fireeee_mult_timing.png)

@@ -33,6 +33,7 @@ This is under construction.
 |  2|fireeee_coef_rom_ctrl|Filter coefficient ROM controller|[fireeee_coef_rom_ctrl](./spec/fireeee_coef_rom_ctrl/README.md)||
 |  3|fireeee_mult|Multiplier|[fireeee_mult](./spec/fireeee_mult/README.md)||
 |  4|fireeee_accum|Accumulator|[fireeee_accum](./spec/fireeee_accum/README.md)||
+|  5|fireeee_clip_det|Output data overflow detection|[fireeee_clip_det](./spec/fireeee_clip_det/README.md)||
 
 ## FAQ
 ### 1. What is a “serial” FIR filter?
