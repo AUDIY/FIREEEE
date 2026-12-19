@@ -29,7 +29,7 @@ This is under construction.
 ## Module list
 |No.|Module name|Description|Specification|Source|
 |:-:|:-|:-|:-|:-|
-|  1|fireeee_data_ram_ctrl|Input data RAM controller|[fireeee_data_ram_ctrl](./spec/fireeee_data_ram_ctrl/README.md)||
+|  1|fireeee_data_ram_ctrl|Input data RAM controller|[fireeee_data_ram_ctrl](./spec/fireeee_data_ram_ctrl/README.md)|[fireeee_data_ram_ctrl.v](./rtl/fireeee_data_ram_ctrl/fireeee_data_ram_ctrl.v)|
 |  2|fireeee_coef_rom_ctrl|Filter coefficient ROM controller|[fireeee_coef_rom_ctrl](./spec/fireeee_coef_rom_ctrl/README.md)||
 |  3|fireeee_mult|Multiplier|[fireeee_mult](./spec/fireeee_mult/README.md)||
 |  4|fireeee_accum|Accumulator|[fireeee_accum](./spec/fireeee_accum/README.md)||
