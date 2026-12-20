@@ -1,7 +1,7 @@
 /*-----------------------------------------------------------------------------
 * fireeee_data_ram_ctrl_tb.sv
 *
-*   Testbench for ASYNC_FIFO.v
+*   Testbench for fireeee_data_ram_ctrl.v
 *
 * Version: 0.04
 * Author : AUDIY
@@ -137,7 +137,7 @@ module fireeee_data_ram_ctrl_tb ();
             @(posedge clk_i) disable iff (!nreset_i || !r_sva_en)
             $changed(data_ram_waddr_o) |-> $rose(data_ram_we_o);
         endproperty
-
+        
         // Property 03: data_ram_we_o must have 1 clk_i cycle pulse width.
         property we_pulse_1cycle;
             @(posedge clk_i) disable iff (!nreset_i || !r_sva_en)
