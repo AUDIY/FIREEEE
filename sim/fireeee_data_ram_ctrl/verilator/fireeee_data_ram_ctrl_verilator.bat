@@ -14,7 +14,3 @@ wsl verilator_coverage --annotate ./coverage --annotate-all --annotate-min 1 ^
 --annotate-points --write-info ./coverage/coverage.info ./coverage.dat
 
 wsl verilator_coverage --report summary,hier ./coverage.dat | wsl tee ./coverage/fireeee_data_ram_ctrl_cov_report.txt
-
-wsl genhtml ./coverage/coverage.info --branch-coverage -o ./coverage/info
-
-move ..\rtl .\coverage

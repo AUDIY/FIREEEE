@@ -33,4 +33,6 @@ Filter coefficient ROM controller
 ![fireeee_coef_rom_ctrl_summary](./fig/fireeee_coef_rom_ctrl_timing.png)
 
 ## Module description
-TBD
+- The read enable (`coef_rom_re_o`) and read address (`coef_rom_raddr_o`) are updated whenever the input data valid flag (`data_valid_i`) toggles.
+- Under the current specification, the read enable (`coef_rom_re_o`) remains high at all times except during reset. After reset, it is asserted one clock cycle after the input data valid flag (`data_valid_i`) toggles.
+- When the input data valid flag (`data_valid_i`) is asserted, the read address (`coef_rom_raddr_o`) points to the starting address and then increments by one on each subsequent clock cycle.

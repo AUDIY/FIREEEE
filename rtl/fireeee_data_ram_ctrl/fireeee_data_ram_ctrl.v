@@ -21,7 +21,7 @@
 *       data_valid_o    : Data valid for filtered output
 *
 * Parameter
-*       DATA_RAM_ADDR_WIDTH: RAD address bit width
+*       DATA_RAM_ADDR_WIDTH: RAM address bit width
 *
 * License under CERN-OHL-P v2
 --------------------------------------------------------------------------------
