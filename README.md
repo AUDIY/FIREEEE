@@ -31,7 +31,7 @@ This is under construction.
 |:-:|:-|:-|:-|:-|
 |  1|fireeee_data_ram_ctrl|Input data RAM controller|[fireeee_data_ram_ctrl](./spec/fireeee_data_ram_ctrl/README.md)|[fireeee_data_ram_ctrl.v](./rtl/fireeee_data_ram_ctrl/fireeee_data_ram_ctrl.v)|
 |  2|fireeee_coef_rom_ctrl|Filter coefficient ROM controller|[fireeee_coef_rom_ctrl](./spec/fireeee_coef_rom_ctrl/README.md)|[fireeee_coef_rom_ctrl.v](./rtl/fireeee_coef_rom_ctrl/fireeee_coef_rom_ctrl.v)|
-|  3|fireeee_mult|Multiplier|[fireeee_mult](./spec/fireeee_mult/README.md)||
+|  3|fireeee_mult|Multiplier|[fireeee_mult](./spec/fireeee_mult/README.md)|[fireeee_mult.v](./rtl/fireeee_mult/fireeee_mult.v)|
 |  4|fireeee_accum|Accumulator|[fireeee_accum](./spec/fireeee_accum/README.md)||
 |  5|fireeee_clip_det|Output data overflow detection|[fireeee_clip_det](./spec/fireeee_clip_det/README.md)||
 

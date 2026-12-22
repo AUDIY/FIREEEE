@@ -1,0 +1,18 @@
+[tasks]
+task_bmc all
+task_umc all
+
+[options]
+task_bmc: mode bmc
+task_umc: mode prove
+
+[engines]
+task_bmc: smtbmc boolector
+task_umc: abc pdr
+
+[script]
+read -formal fireeee_mult.v
+prep -top fireeee_mult
+
+[files]
+../../rtl/fireeee_mult/fireeee_mult.v
