@@ -12,7 +12,7 @@
 The goal of this project is to provide a portable FIR filter architecture capable of supporting very long tap counts while remaining compatible with a wide range of FPGA toolchains.  
 
 <ins>**Note: The project is currently under active development. The specification and the Verilog modules are being developed in parallel.**</ins>
-v
+
 ## Features
 
 - Configurable serial FIR filter architecture
