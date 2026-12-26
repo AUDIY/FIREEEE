@@ -11,7 +11,7 @@ Accumulator
 |[fireeee_accum_verilator.bat](../../sim/fireeee_accum/verilator/fireeee_accum_verilator.bat)|[Verilator](https://github.com/verilator/verilator) simulation example script|
 |[fireeee_accum_vivado.bat](../../sim/fireeee_accum/vivado/fireeee_accum_vivado.bat)|[Vivado simulator](https://www.amd.com/ja/products/software/adaptive-socs-and-fpgas/vivado.html) simulation example script|
 |[fireeee_accum_xezim.bat](../../sim/fireeee_accum/xezim/fireeee_accum_xezim.bat)|[Xezim](https://github.com/aionhw/xezim) simulation example script|
-|[fireeee_accum.sby]()|[SBY](https://github.com/YosysHQ/sby) formal property checking configuration file|
+|[fireeee_accum.sby](../../formal/fireeee_accum/fireeee_accum.sby)|[SBY](https://github.com/YosysHQ/sby) formal property checking configuration file|
 
 ## Parameters
 |Parameter|Description|
