@@ -3,7 +3,7 @@
 *
 *   Full-scale output clip detector
 *
-* Version: 0.04
+* Version: 0.05
 * Author : AUDIY
 * Date   : 2026/12/30
 *
@@ -29,7 +29,7 @@
 *
 * License under CERN-OHL-P v2
 --------------------------------------------------------------------------------
-| Copyright AUDIY 2026.                                                        |
+| Copyright AUDIY 2026 - 2027.                                                 |
 |                                                                              |
 | This source describes Open Hardware and is licensed under the CERN-OHL-P v2. |
 |                                                                              |

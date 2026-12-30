@@ -3,9 +3,9 @@
 *
 *   Multiplied data accumlator
 *
-* Version: 0.04
+* Version: 0.05
 * Author : AUDIY
-* Date   : 2026/12/27
+* Date   : 2026/12/30
 *
 * Port
 *   Input
@@ -19,16 +19,16 @@
 *       accum_o     : Accumlated data
 *
 * Parameter
-*       IN_DATA_WIDTH: Input data bit width
-*       COEF_WIDTH   : Coefficient bit width
+*       IN_DATA_WIDTH      : Input data bit width
+*       COEF_WIDTH         : Coefficient bit width
 *       COEF_ROM_ADDR_WIDTH: Coefficient ROM address width
-*       IN_REG_DEPTH : The number of input register
-*       OUT_REG_DEPTH: The number of output register
+*       IN_REG_DEPTH       : The number of input register
+*       OUT_REG_DEPTH      : The number of output register
 *
 *
 * License under CERN-OHL-P v2
 --------------------------------------------------------------------------------
-| Copyright AUDIY 2026.                                                        |
+| Copyright AUDIY 2026 - 2027.                                                 |
 |                                                                              |
 | This source describes Open Hardware and is licensed under the CERN-OHL-P v2. |
 |                                                                              |

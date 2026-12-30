@@ -1,5 +1,5 @@
 # 🔥FIREEEE🔥
-![Version](https://img.shields.io/badge/Version-v0.03-green)
+![Version](https://img.shields.io/badge/Version-v0.05-green)
 ![status](https://img.shields.io/badge/status-Under_development-yellow)
 ![license](https://img.shields.io/badge/license-CERN--OHL--P_v2-blue)
 ![language](https://img.shields.io/badge/language-Verilog-blue)
@@ -71,7 +71,7 @@ specification, please fork the repository and submit a pull request.
 Questions and bug reports are also welcome. You can start by
 posting in the Q&A section under Discussions.
 ## License under CERN-OHL-P v2
-Copyright AUDIY 2026.
+Copyright AUDIY 2026 - 2027.
 
 This source describes Open Hardware and is licensed under the [CERN-OHL-P v2](https://github.com/AUDIY/FIREEEE/blob/main/LICENSE).
 

@@ -3,13 +3,13 @@
 *
 *   Testbench for fireeee_clip_det.v (w/ constrained random)
 *
-* Version: 0.04
+* Version: 0.05
 * Author : AUDIY
 * Date   : 2026/12/30
 *
 * License under CERN-OHL-P v2
 --------------------------------------------------------------------------------
-| Copyright AUDIY 2026.                                                        |
+| Copyright AUDIY 2026 - 2027.                                                 |
 |                                                                              |
 | This source describes Open Hardware and is licensed under the CERN-OHL-P v2. |
 |                                                                              |
@@ -28,13 +28,13 @@
     Randomization class
 ******************************************************************************/
 class rand_data #(
-    parameter int IN_DATA_WIDTH = 32,
-    parameter int COEF_WIDTH = 32,
+    parameter int IN_DATA_WIDTH       = 32,
+    parameter int COEF_WIDTH          = 32,
     parameter int COEF_ROM_ADDR_WIDTH = 6
 );
 
     localparam int unsigned accum_width = IN_DATA_WIDTH + COEF_WIDTH + COEF_ROM_ADDR_WIDTH;
-    localparam int unsigned rand_width = IN_DATA_WIDTH + COEF_WIDTH;
+    localparam int unsigned rand_width  = IN_DATA_WIDTH + COEF_WIDTH;
 
     rand bit [accum_width-1:0] a;
     rand bit unsigned [2:0] mode;
