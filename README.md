@@ -1,5 +1,5 @@
 # 🔥FIREEEE🔥
-![Version](https://img.shields.io/badge/Version-v0.03-green)
+![Version](https://img.shields.io/badge/Version-v0.04-green)
 ![status](https://img.shields.io/badge/status-Under_development-yellow)
 ![license](https://img.shields.io/badge/license-CERN--OHL--P_v2-blue)
 ![language](https://img.shields.io/badge/language-Verilog-blue)
