@@ -1,13 +1,37 @@
+/*-----------------------------------------------------------------------------
+* fireeee_clip_det_tb.sv
+*
+*   Testbench for fireeee_clip_det.v (w/o constrained random)
+*
+* Version: 0.04
+* Author : AUDIY
+* Date   : 2026/12/30
+*
+* License under CERN-OHL-P v2
+--------------------------------------------------------------------------------
+| Copyright AUDIY 2026.                                                        |
+|                                                                              |
+| This source describes Open Hardware and is licensed under the CERN-OHL-P v2. |
+|                                                                              |
+| You may redistribute and modify this source and make products using it under |
+| the terms of the CERN-OHL-P v2 (https://cern.ch/cern-ohl).                   |
+|                                                                              |
+| This source is distributed WITHOUT ANY EXPRESS OR IMPLIED WARRANTY,          |
+| INCLUDING OF MERCHANTABILITY, SATISFACTORY QUALITY AND FITNESS FOR A         |
+| PARTICULAR PURPOSE. Please see the CERN-OHL-P v2 for applicable conditions.  |
+--------------------------------------------------------------------------------
+*
+-----------------------------------------------------------------------------*/
 `default_nettype none
 
 module fireeee_clip_det_tb ();
 
     timeunit 1ns / 1ps;
 
-    localparam int unsigned    IN_DATA_WIDTH       = 32;
-    localparam int unsigned    COEF_WIDTH          = 32;
-    localparam int unsigned    COEF_ROM_ADDR_WIDTH = 2 ;
-    localparam int unsigned    OUT_DATA_WIDTH      = 32;
+    localparam int unsigned    IN_DATA_WIDTH       = 16;
+    localparam int unsigned    COEF_WIDTH          = 16;
+    localparam int unsigned    COEF_ROM_ADDR_WIDTH = 6 ;
+    localparam int unsigned    OUT_DATA_WIDTH      = 16;
     localparam bit             CLIP_DET_EN         = 1'b1;
 
     localparam int unsigned LP_IN_WIDTH    = IN_DATA_WIDTH + COEF_WIDTH + COEF_ROM_ADDR_WIDTH;
@@ -27,9 +51,10 @@ module fireeee_clip_det_tb ();
     reg areset_reg = 1'b0;
 
     reg unsigned [COEF_ROM_ADDR_WIDTH-1:0] clk_count  = '0;
-    reg unsigned [LP_MULT_WIDTH-1:0]       accum_rand = '0;
+    reg signed [LP_IN_WIDTH-1:0]       accum_rand = '0;
 
-    time seed = $time;
+    integer seed = 32'($time);
+    int unsigned reset_period = '0;
 
     // DUT
     fireeee_clip_det #(
@@ -48,21 +73,31 @@ module fireeee_clip_det_tb ();
         .clip_det_o  (clip_det_o  )
     );
 
+    // VCD generation & finish
     initial begin
         $dumpfile("fireeee_clip_det.vcd");
         $dumpvars(0, fireeee_clip_det_tb);
 
-        #1000 $finish();
+        #10000 $finish();
     end
 
+    // Clock generation
     initial begin
         forever begin
             #1 clk_i = ~clk_i;
         end
     end
 
+    // Reset generation
     initial begin
         #1 areset_n = 1'b1;
+
+        forever begin
+            reset_period = $urandom_range(2500, 5000);
+            #(reset_period + 2) areset_n = 1'b0;
+
+            #4 areset_n = 1'b1;
+        end
     end
 
     always @(posedge clk_i) begin
@@ -70,6 +105,7 @@ module fireeee_clip_det_tb ();
         nreset_i   <= areset_reg;
     end
 
+    // Data valid generation
     always @(posedge clk_i) begin
         clk_count <= clk_count + 1'b1;
     end
@@ -82,17 +118,25 @@ module fireeee_clip_det_tb ();
         end
     end
 
+    // Data generation
     always @(posedge clk_i) begin
         if (&clk_count) begin
-            for (int i = 0; i < LP_MULT_WIDTH; i += 1) begin
-                accum_rand[i] = $dist_uniform(seed, 0, 1);
+            for (int i = 0; i < LP_IN_WIDTH; i += 1) begin
+                if (i < LP_MULT_WIDTH) begin
+                    accum_rand[i] = $dist_uniform(seed, 0, 1);
+                end else begin
+                    accum_rand[i] = accum_rand[LP_MULT_WIDTH-1];
+                end
             end
-            accum_i <= {{(COEF_ROM_ADDR_WIDTH){accum_rand[LP_MULT_WIDTH-1]}}, accum_rand};
+            accum_i <= accum_rand;
         end else begin
             accum_i <= accum_i;
         end
     end
 
+    /************************************************************************** 
+        SystemVerilog assertion (for supported simulator software)
+    **************************************************************************/
     `ifdef SVA
         reg sva_en = 1'b0;
 
@@ -108,21 +152,28 @@ module fireeee_clip_det_tb ();
             end
         end
 
+        // Property 01: Toggle data_valid_o one cycle after data_valid_i
+        //              transitions from 1'b0 to 1'b1.
         property valid_latency;
             @(posedge clk_i) disable iff (!nreset_i || !sva_en)
             data_valid_i |=> data_valid_o;
         endproperty
 
+        // Property 02: data_valid_o remains asserted for one cycle.
         property valid_out_1cycle;
             @(posedge clk_i) disable iff (!nreset_i || !sva_en)
             $rose(data_valid_o) |=> $fell(data_valid_o);
         endproperty
 
+        // Property 03: The output data data_o changes at the same time
+        //              as data_valid_o is asserted.
         property data_out_change_timing;
             @(posedge clk_i) disable iff (!nreset_i || !sva_en)
             $changed(data_o) |-> $rose(data_valid_o);
         endproperty
 
+        // Property 04: While data_valid_o is 1'b0, the output data data_o
+        //              is held constant.
         property data_out_keep;
             @(posedge clk_i) disable iff (!nreset_i || !sva_en)
             !data_valid_o |-> $stable(data_o);
@@ -141,13 +192,25 @@ module fireeee_clip_det_tb ();
         `endif // SVA_COVERAGE
     `endif // SVA
 
+    /**************************************************************************
+        Functional coverage (for supported simulator software)
+    **************************************************************************/
     `ifdef FUNCTIONAL_COVERAGE
         covergroup cg_accum_threshold;
             cp_accum: coverpoint accum_i [LP_IN_WIDTH-1:(LP_IN_WIDTH-(COEF_ROM_ADDR_WIDTH+2))] {
-                bins accum_threshold = {
-                    {{(COEF_ROM_ADDR_WIDTH){1'b0}}, 2'b00}, // Positive, OK
-                    {{(COEF_ROM_ADDR_WIDTH){1'b0}}, 2'b01}, // Positive, Over-flow
-                    {{(COEF_ROM_ADDR_WIDTH){1'b1}}, 2'b10}, // Negative, Over-flow
+                bins accum_positive_OK = {
+                    {{(COEF_ROM_ADDR_WIDTH){1'b0}}, 2'b00} // Positive, OK
+                };
+
+                bins accum_positive_NG = {
+                    {{(COEF_ROM_ADDR_WIDTH){1'b0}}, 2'b01} // Positive, Over-flow
+                };
+
+                bins accum_negative_NG = {
+                    {{(COEF_ROM_ADDR_WIDTH){1'b1}}, 2'b10} // Negative, Over-flow
+                };
+
+                bins accum_negative_OK = {
                     {{(COEF_ROM_ADDR_WIDTH){1'b1}}, 2'b11}  // Negative, OK
                 };
             }
