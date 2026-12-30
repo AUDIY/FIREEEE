@@ -1,0 +1,18 @@
+[tasks]
+task_bmc all
+task_umc all
+
+[options]
+task_bmc: mode bmc
+task_umc: mode prove
+
+[engines]
+task_bmc: smtbmc boolector
+task_umc: abc pdr
+
+[script]
+read -formal fireeee_clip_det.v
+prep -top fireeee_clip_det
+
+[files]
+../../rtl/fireeee_clip_det/fireeee_clip_det.v
