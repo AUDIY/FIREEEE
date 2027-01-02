@@ -37,20 +37,20 @@ class rand_data #(
     localparam int unsigned rand_width  = IN_DATA_WIDTH + COEF_WIDTH;
 
     rand bit [accum_width-1:0] a;
-    rand bit unsigned [2:0] mode;
+    rand bit unsigned [1:0] mode;
 
     /*************************************************************************
         Constraint 1: random data must include the corner cases
     **************************************************************************/
     constraint c_accum_corner {
         if (mode == 0) {
-            a[accum_width-1:rand_width-2] == '0;
+            a[accum_width-1:rand_width-2] == {(COEF_ROM_ADDR_WIDTH+2){1'b0}};
         } else if (mode == 1) {
             a[accum_width-1:rand_width-2] == {{(COEF_ROM_ADDR_WIDTH){1'b0}}, 2'b01};
         } else if (mode == 2) {
             a[accum_width-1:rand_width-2] == {{(COEF_ROM_ADDR_WIDTH){1'b1}}, 2'b10};
         } else if (mode == 3) {
-            a[accum_width-1:rand_width-2] == '1;
+            a[accum_width-1:rand_width-2] == {(COEF_ROM_ADDR_WIDTH+2){1'b1}};
         }
     }
 
@@ -112,7 +112,7 @@ module fireeee_clip_det_tb_constraint ();
 
     // VCD generation & finish
     initial begin
-        $dumpfile("fireeee_clip_det_constraint.vcd");
+        $dumpfile("fireeee_clip_det.vcd");
         $dumpvars(0, fireeee_clip_det_tb_constraint);
 
         #10000 $finish();

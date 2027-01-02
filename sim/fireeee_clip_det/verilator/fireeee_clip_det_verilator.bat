@@ -8,7 +8,7 @@ wsl verilator --cc --binary --timing --hierarchical --trace --trace-coverage ^
 
 wsl ./obj_dir/Vfireeee_clip_det_tb_constraint
 
-wsl gtkwave fireeee_clip_det_constraint.vcd
+wsl gtkwave fireeee_clip_det.vcd
 
 wsl verilator_coverage --annotate ./coverage --annotate-all --annotate-min 1 ^
 --annotate-points --write-info ./coverage/coverage.info ./coverage.dat
